@@ -1,6 +1,6 @@
 ###############################################################################
 #
-# IAR ELF Linker V9.10.2.313/W64 for ARM                  15/Dec/2025  00:20:02
+# IAR ELF Linker V9.10.2.313/W64 for ARM                  17/Dec/2025  00:25:19
 # Copyright 2007-2021 IAR Systems AB.
 #
 #    Output file  =
@@ -9,7 +9,7 @@
 #        D:\Firmware_TNT\5_DA_2025\6_mach_tau_thuy\Firmware\Prj_Button_Control\EWARM\Button\List\Button.map
 #    Command line =
 #        -f
-#        D:\Firmware_TNT\5_DA_2025\6_mach_tau_thuy\Firmware\Prj_Button_Control\EWARM\Button\Exe\Button.out.rsp
+#        D:\Firmware_TNT\5_DA_2025\6_mach_tau_thuy\Firmware\Prj_Button_Control\EWARM\Button\List\Button.map.rsp
 #        (D:\Firmware_TNT\5_DA_2025\6_mach_tau_thuy\Firmware\Prj_Button_Control\EWARM\Button\Obj\App\Src\app.o
 #        D:\Firmware_TNT\5_DA_2025\6_mach_tau_thuy\Firmware\Prj_Button_Control\EWARM\Button\Obj\App\Src\board.o
 #        D:\Firmware_TNT\5_DA_2025\6_mach_tau_thuy\Firmware\Prj_Button_Control\EWARM\Button\Obj\Common\Src\calculator.o

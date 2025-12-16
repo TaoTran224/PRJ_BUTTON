@@ -75,7 +75,7 @@ int main(void)
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
     StartUp();
-	Board = BOARD_BTN_TARGET;
+	Board = BOARD_CONTROL_TARGET;
 	Config_Module();
 
 	if (BOARD_BTN_SHIP_LIGHT == Board)
