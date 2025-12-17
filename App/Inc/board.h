@@ -17,7 +17,7 @@
 #include "usart.h"
 
 #define BUTTON_MAX (uint8_t)12
-#define OUTPUT_MAX (uint8_t)4
+#define OUTPUT_MAX (uint8_t)2
 #define TIME_SHORT_CIRCUIT (uint32_t)60000
 #define TIME_BROKEN TIME_SHORT_CIRCUIT
 #define BEACON_MAX_LEN (uint16_t)(20)

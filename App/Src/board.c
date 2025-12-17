@@ -19,6 +19,8 @@ ButtonInfType ButtonInf[BUTTON_MAX];
 ButtonType Button[BUTTON_MAX];
 AddressType Address;
 
+OutputType Output[OUTPUT_MAX];
+
 uint16_t Detect_u16Timeout = 0;
 
 
@@ -105,6 +107,17 @@ void Button_Init(void)
 
 }
 
+void Output_Init(void)
+{
+    memset(&Output, 0 , sizeof(Output));
+
+    Output[0].GPIO = RE_0_GPIO_Port;
+    Output[0].GPIO_Pin = RE_0_Pin;
+
+    Output[1].GPIO = RE_1_GPIO_Port;
+    Output[1].GPIO_Pin = RE_1_Pin;
+
+}
 void SetupInit(void)
 {
 
@@ -116,6 +129,7 @@ void SetupInit(void)
 //    Beacon.u32TimeWait = (((uint32_t)Address.u8Slave) << 9) + 200;
 //    Beacon.u8TimeWaitToSendLora = Address.u8Slave << 4;
 	Button_Init();
+	Output_Init();
 }
 
 void StartUp(void)

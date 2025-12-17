@@ -23,9 +23,9 @@
 
 if ($debugfile -eq "")
 {
-& "C:\Program Files\IAR Systems\Embedded Workbench 9.0\common\bin\cspybat" -f "D:\Firmware_TNT\5_DA_2025\6_mach_tau_thuy\Firmware\Prj_Button_Control\EWARM\settings\Button.Button.general.xcl" --backend -f "D:\Firmware_TNT\5_DA_2025\6_mach_tau_thuy\Firmware\Prj_Button_Control\EWARM\settings\Button.Button.driver.xcl" 
+& "C:\Program Files\IAR Systems\Embedded Workbench 9.0\common\bin\cspybat" -f "D:\STM\2025_12\Button\EWARM\settings\Button.Button.general.xcl" --backend -f "D:\STM\2025_12\Button\EWARM\settings\Button.Button.driver.xcl" 
 }
 else
 {
-& "C:\Program Files\IAR Systems\Embedded Workbench 9.0\common\bin\cspybat" -f "D:\Firmware_TNT\5_DA_2025\6_mach_tau_thuy\Firmware\Prj_Button_Control\EWARM\settings\Button.Button.general.xcl" --debug_file=$debugfile --backend -f "D:\Firmware_TNT\5_DA_2025\6_mach_tau_thuy\Firmware\Prj_Button_Control\EWARM\settings\Button.Button.driver.xcl" 
+& "C:\Program Files\IAR Systems\Embedded Workbench 9.0\common\bin\cspybat" -f "D:\STM\2025_12\Button\EWARM\settings\Button.Button.general.xcl" --debug_file=$debugfile --backend -f "D:\STM\2025_12\Button\EWARM\settings\Button.Button.driver.xcl" 
 }

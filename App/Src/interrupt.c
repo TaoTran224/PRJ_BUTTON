@@ -62,8 +62,19 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim)
 				HAL_GPIO_WritePin(RE_1_GPIO_Port, RE_1_Pin, GPIO_PIN_RESET);
                 Out_Blink = 0;
             }
-
 		}
+		if (BOARD_CONTROL_TARGET == Board)
+		{
+			if ((true == Lora_Rec.bFlagRec) && (false == State.bits.S_PROCESS_CONTROL_TARGET))
+			{
+				if (30 <= Lora_Rec.u16Timeout++)
+				{
+					Lora_Rec.bFlagRec = false;
+					State.bits.S_PROCESS_CONTROL_TARGET = true;
+				}
+			}		
+		}
+		
 	}
 	else if (htim->Instance == htim3.Instance) // button, 50ms
 	{
@@ -91,12 +102,25 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef* huart)
 {
     if (huart->Instance == USART2) //RS485
 	{
-		uint8_t rec2 = recUART2;
+		//uint8_t rec2 = recUART2;
 		HAL_UART_Receive_IT(&huart2, &recUART2, 1);
 	}
-    else if (huart->Instance == USART1) //DBG
+    else if (huart->Instance == USART1) //Lora, DBG
 	{
-		uint8_t rec1 = recUART1;
+		if (BOARD_CONTROL_TARGET == Board)
+		{
+			if (false == State.bits.S_PROCESS_CONTROL_TARGET)
+			{
+				Lora_Rec.au8Buf[Lora_Rec.u8Len++] = recUART1;
+				Lora_Rec.u16Timeout = 0;
+				Lora_Rec.bFlagRec = true;
+				if (UART_MAX_LEN <= Lora_Rec.u8Len)
+				{
+					memset(&Lora_Rec.au8Buf, 0, sizeof(Lora_Rec.au8Buf));
+					Lora_Rec.u8Len = 0;
+				}
+			}
+		}
 		HAL_UART_Receive_IT(&huart1, &recUART1, 1);
 	}
 }

@@ -110,7 +110,8 @@ int main(void)
 	 }
 	 else if (BOARD_CONTROL_TARGET == Board)
 	 {
-		 Control_Target();
+		 ControlTarget_Process();
+		 Output_Process();
 	 }
     /* USER CODE BEGIN 3 */
   }

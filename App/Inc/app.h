@@ -18,7 +18,7 @@ typedef struct
 //	uint8_t S_PROCESS_BUTTON : 1;
     uint8_t S_PROCESS_BTN_SHIP_LIGHT : 1;
     uint8_t S_PROCESS_BTN_TARGET : 1;
-    uint8_t S_PROCES_CONTROL_TARGET : 1;
+    uint8_t S_PROCESS_CONTROL_TARGET : 1;
 //    uint8_t S_SEND_SHORT_CUT_ERROR : 1;
 //    uint8_t S_SEND_FINISH_SHORT_CUT_ERROR : 1;
 //	uint8_t S_SEND_BROKEN : 1;
@@ -77,7 +77,8 @@ void Rf_Config(void);
 void ButtonShipLight_Process(void);
 void ButtonTarget_Process(void);
 
-void Control_Target(void);
+void ControlTarget_Process(void);
+void Output_Process(void);
 
 void Config_Module(void);
 
