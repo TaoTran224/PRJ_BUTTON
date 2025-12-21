@@ -42,26 +42,31 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim)
 		u32TimeConfigRf++;
         if (false == State.bits.S_STARTUP)
         {
-            if (900 <= (LED_Blink++))
-            {
-                HAL_GPIO_WritePin(LED_RUN_GPIO_Port, LED_RUN_Pin, GPIO_PIN_RESET);
+			if (BOARD_CONTROL_TARGET == Board)
+			{
+				if (500 <= (LED_Blink++))
+				{
+					HAL_GPIO_WritePin(LED_RUN_GPIO_Port, LED_RUN_Pin, GPIO_PIN_RESET);
+				}
+				if (1000 <= LED_Blink)
+				{
+					HAL_GPIO_WritePin(LED_RUN_GPIO_Port, LED_RUN_Pin, GPIO_PIN_SET);
+					LED_Blink = 0;
+				}
 			}
-            if (1000 <= LED_Blink)
-            {
-                HAL_GPIO_WritePin(LED_RUN_GPIO_Port, LED_RUN_Pin, GPIO_PIN_SET);
-                LED_Blink = 0;
-            }
-            if (10000 <= (Out_Blink++))
-            {
-                HAL_GPIO_WritePin(RE_0_GPIO_Port, RE_0_Pin, GPIO_PIN_RESET);
-				HAL_GPIO_WritePin(RE_1_GPIO_Port, RE_1_Pin, GPIO_PIN_SET);
+			else
+			{
+				if (900 <= (LED_Blink++))
+				{
+					HAL_GPIO_WritePin(LED_RUN_GPIO_Port, LED_RUN_Pin, GPIO_PIN_RESET);
+				}
+				if (1000 <= LED_Blink)
+				{
+					HAL_GPIO_WritePin(LED_RUN_GPIO_Port, LED_RUN_Pin, GPIO_PIN_SET);
+					LED_Blink = 0;
+				}
 			}
-            if (15000 <= Out_Blink)
-            {
-                HAL_GPIO_WritePin(RE_0_GPIO_Port, RE_0_Pin, GPIO_PIN_SET);
-				HAL_GPIO_WritePin(RE_1_GPIO_Port, RE_1_Pin, GPIO_PIN_RESET);
-                Out_Blink = 0;
-            }
+
 		}
 		if (BOARD_CONTROL_TARGET == Board)
 		{
@@ -72,9 +77,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim)
 					Lora_Rec.bFlagRec = false;
 					State.bits.S_PROCESS_CONTROL_TARGET = true;
 				}
-			}		
+			}
 		}
-		
+
 	}
 	else if (htim->Instance == htim3.Instance) // button, 50ms
 	{
@@ -111,6 +116,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef* huart)
 		{
 			if (false == State.bits.S_PROCESS_CONTROL_TARGET)
 			{
+				HAL_GPIO_WritePin(LED_STT_GPIO_Port, LED_STT_Pin, GPIO_PIN_RESET);
 				Lora_Rec.au8Buf[Lora_Rec.u8Len++] = recUART1;
 				Lora_Rec.u16Timeout = 0;
 				Lora_Rec.bFlagRec = true;

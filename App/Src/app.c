@@ -38,6 +38,10 @@ void RS485_SendStr(char* str)
 
 void Lora_SendBuffer(uint8_t* buf, uint16_t len)
 {
+#ifdef DBG_SEND
+	DBG_SendStr("Lora_SendBuffer\n");
+	DBG_SendBuffer(buf, len);
+#endif
     HAL_UART_Transmit(&huart1, buf, len, len + 10);
 }
 
@@ -153,7 +157,6 @@ void ControlTarget_Process(void)
 #ifdef DBG_SEND
         DBG_SendStr("Rf_RecProcess\n");
 #endif
-		Rf_ReceiveData(Lora_Rec.au8Buf, &Lora_Rec.u8Len);
 		if ((true == AnalyzeRfRec(Lora_Rec.au8Buf, Lora_Rec.u8Len)) && (10 == Lora_Rec.u8Len))
 		{
 			uint32_t out = ((uint32_t)Lora_Rec.au8Buf[5] << 24) + ((uint32_t)Lora_Rec.au8Buf[6] << 16) + ((uint32_t)Lora_Rec.au8Buf[7] << 8);
@@ -173,6 +176,9 @@ void ControlTarget_Process(void)
 				}
 			}
 		}
+		Lora_Rec.u8Len = 0;
+		memset(&Lora_Rec, 0, sizeof(Lora_Rec));
+		HAL_GPIO_WritePin(LED_STT_GPIO_Port, LED_STT_Pin, GPIO_PIN_SET);
 		State.bits.S_PROCESS_CONTROL_TARGET = false;
 	}
 }
@@ -197,12 +203,6 @@ void Config_Module(void)
 {
     State.bits.S_STARTUP = true;
 	SetupInit();
-    for (uint8_t i = 0; i < 20; i++)
-    {
-        HAL_GPIO_TogglePin(LED_STT_GPIO_Port, LED_STT_Pin);
-        HAL_Delay(200);
-        WDT_Clear();
-    }
 
 #ifdef DBG_SEND
     logLen = sprintf(log1, "Address.u8Master = %d\n", (uint16_t)Address.u8Master);
@@ -221,6 +221,23 @@ void Config_Module(void)
 #endif
     State.bits.S_STARTUP = false;
 }
+
+
+void Led_StartUp(BoardType type)
+{
+	for (uint8_t i = 0; i < 5; i++)
+	{
+		WDT_Clear();
+		HAL_GPIO_WritePin(LED_RUN_GPIO_Port, LED_RUN_Pin, GPIO_PIN_SET);
+		HAL_GPIO_WritePin(LED_STT_GPIO_Port, LED_STT_Pin, GPIO_PIN_RESET);
+		HAL_Delay(200);
+		HAL_GPIO_WritePin(LED_RUN_GPIO_Port, LED_RUN_Pin, GPIO_PIN_RESET);
+		HAL_GPIO_WritePin(LED_STT_GPIO_Port, LED_STT_Pin, GPIO_PIN_SET);
+		HAL_Delay(200);
+	}
+}
+
+
 
 void Rf_RecProcess(void)
 {

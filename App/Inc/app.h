@@ -81,7 +81,7 @@ void ControlTarget_Process(void);
 void Output_Process(void);
 
 void Config_Module(void);
-
+void Led_StartUp(BoardType type);
 
 void DebugInOut(void);
 

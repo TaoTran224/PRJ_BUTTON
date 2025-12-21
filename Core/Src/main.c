@@ -75,7 +75,7 @@ int main(void)
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
     StartUp();
-	Board = BOARD_CONTROL_TARGET;
+	Board = BOARD_BTN_SHIP_LIGHT;
 	Config_Module();
 
 	if (BOARD_BTN_SHIP_LIGHT == Board)
@@ -87,6 +87,8 @@ int main(void)
 	{
 
 	}
+	State.bits.S_STARTUP = true;
+	Led_StartUp(Board);
     memset(&State.au32Value, 0, sizeof(State.au32Value));
 	memset(&MaskState.au32Value, 0, sizeof(MaskState.au32Value));
   /* USER CODE BEGIN 2 */
