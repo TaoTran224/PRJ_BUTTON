@@ -1,0 +1,6 @@
+BrowseInfo
+# Source Browser / dependency files
+*.browse
+*.pbi
+*.dep
+*.pbd
